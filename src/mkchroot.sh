@@ -1,0 +1,48 @@
+#!/bin/sh
+
+set -eu
+
+# mkchroot: creates a HxS chroot to build packages, and saves it in a tarball
+
+HXS_VERSION="${HXS_VERSION:-26a3}"
+HXS_ARCH="${HXS_ARCH:-$(uname -m)}"
+STAGING_DIR="$(mktemp -d)"
+OUTPUT_FILE="${OUTPUT_FILE:-hxs.build-$HXS_ARCH-$HXS_VERSION.tar.zst}"
+SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-0}"
+
+trap 'rm -rf "$STAGING_DIR"' EXIT HUP INT TERM
+
+[ "$(id -u)" -eq 0 ] || {
+    echo "! run as root" >&2
+    exit 1
+}
+
+for cmd in xpt hxsbootstrap bsdtar; do
+    command -v "$cmd" >/dev/null 2>&1 || {
+        echo "! $cmd not found" >&2
+        exit 1
+    }
+done
+
+echo "> bootstrapping with hxsbootstrap"
+hxsbootstrap -x -d "$STAGING_DIR" -s gnu -v "$HXS_VERSION" -a "$HXS_ARCH"
+
+echo "> refreshing xpt repositories"
+
+echo "https://main.hxs.juanvel400.com/archive/$HXS_VERSION/$HXS_ARCH" >"$STAGING_DIR/etc/xpt.d/index"
+xpt -d "$STAGING_DIR" -s
+
+echo "> installing base-devel"
+
+# xpt screams about hard-links when cwd is not the root
+(
+    cd "$STAGING_DIR"
+    xpt -d "$STAGING_DIR" -in base-devel
+)
+
+echo "> creating '$OUTPUT_FILE'"
+bsdtar --mtime "@$SOURCE_DATE_EPOCH" \
+    --zstd --numeric-owner \
+    -cf "$OUTPUT_FILE" -C "$STAGING_DIR" .
+
+echo "> done"
