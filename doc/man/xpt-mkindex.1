@@ -1,0 +1,49 @@
+.Dd December 5, 2026
+.Dt XPT-MKINDEX 1
+.Os
+.Sh NAME
+.Nm xpt-mkindex
+.Nd create an xpt.index
+.Sh SYNOPSIS
+.Nm
+.Op Fl p Ar pool
+.Op Fl m Ar manifest
+.Sh DESCRIPTION
+.Nm
+reads a JSON manifest
+and a pool directory to print an
+.Xr xpt.index 5
+to stdout.
+.Pp
+.Nm
+is similar to
+.Xr rig 1
+in spirit, but unlike it,
+.Nm
+uses a manifest to create an index
+instead of walking a directory.
+.Pp
+the options are as follows:
+.Bl -tag -width Ds
+.It Fl p Ar pool
+the path to the directory containing
+.Xr xpt 8
+package files.
+.Pp
+defaults to
+.Pa ./out/ .
+.It Fl m Ar manifest
+the path to the JSON-based
+manifest file.
+.Pp
+defaults to
+.Pa ./manifest.json .
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+.Xr rig 1 ,
+.Xr xpt.index 5 ,
+.Xr xpt 8
+.Sh AUTHORS
+.An juanvel400 Mt me@juanvel400.com
