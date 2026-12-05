@@ -1,0 +1,52 @@
+.Dd December 4, 2026
+.Dt XPT-MKCHROOT 8
+.Os
+.Sh NAME
+.Nm xpt-mkchroot
+.Nd create the clean chroot template used by xpt-buildpackage
+.Sh SYNOPSIS
+.Nm
+.Sh DESCRIPTION
+.Nm
+uses
+.Xr hxsbootstrap 1
+and
+.Xr xpt 8
+to build an HxS rootfs with essential build dependencies installed.
+.Pp
+.Nm
+uses
+.Xr bsdtar 1
+to create the final template archive.
+.Pp
+it must be run as root.
+.Sh ENVIRONMENT
+.Bl -tag -width Ds
+.It Ev HXS_VERSION
+the HxS version to use.
+.Pp
+defaults to
+.Qq 26a3 .
+.It Ev HXS_ARCH
+the machine architecture to use.
+.Pp
+defaults to the output of
+.Xr uname 1 .
+.It Ev OUTPUT_FILE
+the final file in which the archive will be written to.
+.Pp
+defaults to
+.Qq hxs.build- Ns Ar HXS_ARCH Ns - Ns Ar HXS_VERSION Ns .tar.zst .
+.It Ev SOURCE_DATE_EPOCH
+defaults to
+.Qq 0 .
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+.Xr bsdtar 1 ,
+.Xr hxsbootstrap 1 ,
+.Xr xpt 8 ,
+.Xr xpt-buildpackage 8
+.Sh AUTHORS
+.An juanvel400 Mt me@juanvel400.com

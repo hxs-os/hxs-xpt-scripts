@@ -11,9 +11,9 @@ set -eu
     exit 1
 }
 
-HXS_VERSION="26a3"
+HXS_VERSION="${HXS_VERSION:-26a3}"
 HXS_ARCH="${HXS_ARCH:-$(uname -m)}"
-TEMPLATE_TARBALL="${TEMPLATE_TARBALL:-"hxs.build-$HXS_ARCH-$HXS_VERSION.tar.zst"}"
+TEMPLATE_TARBALL="${3:-${TEMPLATE_TARBALL:-"hxs.build-$HXS_ARCH-$HXS_VERSION.tar.zst"}}"
 SCRATCH="${2:-${SCRATCH:-$(mktemp -d)}}"
 FORMULA="${1:-${FORMULA:-./ebs.formula}}"
 OUTDIR="${OUTDIR:-$(pwd)/out}"

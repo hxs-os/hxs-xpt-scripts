@@ -1,0 +1,77 @@
+.Dd December 4, 2026
+.Dt XPT-BUILDPACKAGE 8
+.Os
+.Sh NAME
+.Nm xpt-buildpackage
+.Nd builds a package using an isolated environment
+.Sh SYNOPSIS
+.Nm
+.Op Ar formula
+.Op Ar extract_dir
+.Op Ar template
+.Sh DESCRIPTION
+.Nm
+uses a chroot template built by
+.Xr xpt-mkchroot 8
+to build
+.Xr xpt 8
+packages using
+.Xr ebs 1
+through an
+.Xr ecw 8
+chroot.
+.Pp
+it must be run as root.
+.Sh ENVIRONMENT
+.Bl -tag -width Ds
+.It Ev HXS_VERSION
+the HxS version to use.
+.Pp
+defaults to
+.Qq 26a3 .
+.It Ev HXS_ARCH
+the machine architecture to use.
+.Pp
+defaults to the output of
+.Xr uname 1 .
+.It Ev TEMPLATE_TARBALL
+the path to the template tarball to use.
+.Pp
+overriden by
+.Ar template .
+.Pp
+defaults to
+.Qq hxs.build- Ns Ar HXS_ARCH Ns - Ns Ar HXS_VERSION Ns .tar.zst .
+.It Ev SCRATCH
+the directory where the template will be extracted into.
+.Pp
+overriden by
+.Ar extract_dir .
+.Pp
+defaults to a temporary directory made by
+.Xr mktemp 1 .
+.It Ev FORMULA
+the
+.Xr ebs 5
+formula to build.
+.Pp
+overriden by
+.Ar formula.
+.It Ev OUTDIR
+the output directory to place the resulting package in.
+.Pp
+defaults to
+.Pa out/
+in the current directory.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+.Xr ebs 1 ,
+.Xr mktemp 1 ,
+.Xr ebs 5 ,
+.Xr ecw 8 ,
+.Xr xpt 8 ,
+.Xr xpt-mkchroot 8
+.Sh AUTHORS
+.An juanvel400 Mt me@juanvel400.com

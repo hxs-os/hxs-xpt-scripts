@@ -21,8 +21,13 @@ all:
 install:
 	$(INSTALL) -d $(DESTDIR)$(SBINDIR) $(DESTDIR)$(MANDIR) \
 	    $(DESTDIR)$(LICENSESDIR) $(DESTDIR)$(DOCDIR)
+
 	$(INSTALL_PROGRAM) src/xpt-mkchroot.sh $(DESTDIR)$(SBINDIR)/xpt-mkchroot
 	$(INSTALL_PROGRAM) src/xpt-buildpackage.sh $(DESTDIR)$(SBINDIR)/xpt-buildpackage
+
+	$(INSTALL_DATA) doc/man/xpt-buildpackage.8 doc/man/xpt-mkchroot.8 \
+		$(DESTDIR)$(MANDIR)
+
 	$(INSTALL_DATA) README.md CHANGELOG.md $(DESTDIR)$(DOCDIR)
 	$(INSTALL_DATA) LICENSE $(DESTDIR)$(LICENSESDIR)
 
