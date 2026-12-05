@@ -12,3 +12,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add basic project structure
 - add a basic `xpt-mkchroot.sh`
 - add a basic `xpt-buildpackage.sh`
+- add a basic `xpt-mkindex.py`

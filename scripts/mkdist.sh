@@ -22,7 +22,8 @@ trap 'exit 1' HUP INT TERM
 
 cp -R CHANGELOG.md CONTRIBUTING.md README.md \
     VERSION LICENSE Makefile \
-    src/ scripts/ "$DISTDIR"
+    src scripts doc \
+    "$DISTDIR"
 
 tar -cJf "$DISTFILE" "$DISTDIR/"
 

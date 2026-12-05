@@ -10,6 +10,7 @@ INSTALL_DATA = $(INSTALL) -m 644
 DESTDIR =
 PREFIX = /usr/local
 SBINDIR = $(PREFIX)/sbin
+BINDIR = $(PREFIX)/bin
 DATAROOTDIR = $(PREFIX)/share
 LICENSESDIR = $(DATAROOTDIR)/licenses/hxs-xpt-scripts
 DOCDIR = $(DATAROOTDIR)/doc/hxs-xpt-scripts
@@ -20,10 +21,11 @@ all:
 
 install:
 	$(INSTALL) -d $(DESTDIR)$(SBINDIR) $(DESTDIR)$(MANDIR) \
-	    $(DESTDIR)$(LICENSESDIR) $(DESTDIR)$(DOCDIR)
+	    $(DESTDIR)$(LICENSESDIR) $(DESTDIR)$(DOCDIR) $(DESTDIR)$(BINDIR)
 
 	$(INSTALL_PROGRAM) src/xpt-mkchroot.sh $(DESTDIR)$(SBINDIR)/xpt-mkchroot
 	$(INSTALL_PROGRAM) src/xpt-buildpackage.sh $(DESTDIR)$(SBINDIR)/xpt-buildpackage
+	$(INSTALL_PROGRAM) src/xpt-mkindex.py $(DESTDIR)$(BINDIR)/xpt-mkindex
 
 	$(INSTALL_DATA) doc/man/xpt-buildpackage.8 doc/man/xpt-mkchroot.8 \
 		$(DESTDIR)$(MANDIR)
@@ -34,6 +36,8 @@ install:
 uninstall:
 	rm -f $(DESTDIR)$(SBINDIR)/xpt-mkchroot
 	rm -f $(DESTDIR)$(SBINDIR)/xpt-buildpackage
+	rm -f $(DESTDIR)$(MANDIR)/xpt-mkchroot.8
+	rm -f $(DESTDIR)$(MANDIR)/xpt-buildpackage.8
 	rm -f $(DESTDIR)$(LICENSESDIR)/LICENSE
 	rm -f $(DESTDIR)$(DOCDIR)/README.md
 	rm -f $(DESTDIR)$(DOCDIR)/CHANGELOG.md
