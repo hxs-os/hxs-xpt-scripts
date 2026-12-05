@@ -1,5 +1,8 @@
 # hxs-xpt-scripts
 
+[![lint scripts](https://github.com/hxs-os/hxs-xpt-scripts/actions/workflows/lint.yml/badge.svg)](https://github.com/hxs-os/hxs-xpt-scripts/actions/workflows/lint.yml)
+[![make a tarball on release](https://github.com/hxs-os/hxs-xpt-scripts/actions/workflows/mktarballs.yml/badge.svg)](https://github.com/hxs-os/hxs-xpt-scripts/actions/workflows/mktarballs.yml)
+
 a set of HxS-specific scripts to use with [`xpt`](https://sr.ht/~juanvel400/xpt) that do not fit in upstream.
 
 ## installation
