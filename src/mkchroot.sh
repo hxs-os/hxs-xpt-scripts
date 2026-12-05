@@ -27,6 +27,8 @@ done
 echo "> bootstrapping with hxsbootstrap"
 hxsbootstrap -x -d "$STAGING_DIR" -s gnu -v "$HXS_VERSION" -a "$HXS_ARCH"
 
+ln -sf bash "$STAGING_DIR/bin/sh"
+
 echo "> refreshing xpt repositories"
 
 echo "https://main.hxs.juanvel400.com/archive/$HXS_VERSION/$HXS_ARCH" >"$STAGING_DIR/etc/xpt.d/index"
