@@ -2,6 +2,20 @@
 
 a set of HxS-specific scripts to use with `xpt`, that do not fit in upstream.
 
+## installation
+
+```sh
+make install
+```
+
+by default, installs to `/usr/local`, override with `PREFIX`:
+
+```sh
+make install PREFIX=/usr
+```
+
+> `DESTDIR` is supported for staged installations.
+
 ## project status
 
 hxs-xpt-scripts is **not yet production-ready** for real-world usage.

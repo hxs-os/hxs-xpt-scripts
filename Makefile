@@ -9,24 +9,26 @@ INSTALL_DATA = $(INSTALL) -m 644
 
 DESTDIR =
 PREFIX = /usr/local
-BINDIR = $(PREFIX)/bin
+SBINDIR = $(PREFIX)/sbin
 DATAROOTDIR = $(PREFIX)/share
 LICENSESDIR = $(DATAROOTDIR)/licenses/hxs-xpt-scripts
 DOCDIR = $(DATAROOTDIR)/doc/hxs-xpt-scripts
-MANDIR = $(DATAROOTDIR)/man/man1
+MANDIR = $(DATAROOTDIR)/man/man8
 
 all:
 	@echo "run 'make install' to install hxs-xpt-scripts"
 
 install:
-	$(INSTALL) -d $(DESTDIR)$(BINDIR) $(DESTDIR)$(MANDIR) \
+	$(INSTALL) -d $(DESTDIR)$(SBINDIR) $(DESTDIR)$(MANDIR) \
 	    $(DESTDIR)$(LICENSESDIR) $(DESTDIR)$(DOCDIR)
-	$(INSTALL_PROGRAM) src/mkchroot.sh $(DESTDIR)$(BINDIR)/mkchroot
+	$(INSTALL_PROGRAM) src/xpt-mkchroot.sh $(DESTDIR)$(SBINDIR)/xpt-mkchroot
+	$(INSTALL_PROGRAM) src/xpt-buildpackage.sh $(DESTDIR)$(SBINDIR)/xpt-buildpackage
 	$(INSTALL_DATA) README.md CHANGELOG.md $(DESTDIR)$(DOCDIR)
 	$(INSTALL_DATA) LICENSE $(DESTDIR)$(LICENSESDIR)
 
 uninstall:
-	rm -f $(DESTDIR)$(BINDIR)/mkchroot
+	rm -f $(DESTDIR)$(SBINDIR)/xpt-mkchroot
+	rm -f $(DESTDIR)$(SBINDIR)/xpt-buildpackage
 	rm -f $(DESTDIR)$(LICENSESDIR)/LICENSE
 	rm -f $(DESTDIR)$(DOCDIR)/README.md
 	rm -f $(DESTDIR)$(DOCDIR)/CHANGELOG.md

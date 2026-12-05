@@ -2,7 +2,7 @@
 
 set -eu
 
-# mkchroot: creates a HxS chroot to build packages, and saves it in a tarball
+# xpt-mkchroot: creates an HxS chroot to build packages, and saves it in a tarball
 
 HXS_VERSION="${HXS_VERSION:-26a3}"
 HXS_ARCH="${HXS_ARCH:-$(uname -m)}"
