@@ -1,6 +1,6 @@
 # hxs-xpt-scripts
 
-a set of HxS-specific scripts to use with `xpt`, that do not fit in upstream.
+a set of HxS-specific scripts to use with [`xpt`](https://sr.ht/~juanvel400/xpt) that do not fit in upstream.
 
 ## installation
 

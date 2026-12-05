@@ -98,7 +98,7 @@ def main():
         return 1
 
     try:
-        opts, args = getopt(sys.argv[1:], "r:p:m:")
+        opts, _ = getopt(sys.argv[1:], "r:p:m:")
     except GetoptError as exc:
         print(f"xpt-mkindex: {exc!s}", file=sys.stderr)
         return 1

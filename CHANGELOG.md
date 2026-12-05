@@ -14,3 +14,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add a basic `xpt-buildpackage.sh`
 - add a basic `xpt-mkindex.py`
 - add manual pages for `xpt-mkchroot(8)`, `xpt-buildpackage(8)`, and `xpt-mkindex(1)`
+- add a linting ci workflow

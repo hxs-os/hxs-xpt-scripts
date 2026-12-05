@@ -26,5 +26,6 @@ cp -R CHANGELOG.md CONTRIBUTING.md README.md \
     "$DISTDIR"
 
 tar -cJf "$DISTFILE" "$DISTDIR/"
+sha256sum "$DISTFILE" >"$DISTFILE.sha256"
 
 rm -rf "$DISTDIR"
