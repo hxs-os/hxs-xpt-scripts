@@ -1,0 +1,32 @@
+.Dd December 5, 2026
+.Dt XPT-MKSET 1
+.Os
+.Sh NAME
+.Nm xpt-mkset
+.Nd create a set file
+.Sh SYNOPSIS
+.Nm
+.Op Ar protoset
+.Sh DESCRIPTION
+.Nm
+reads a
+.Ar protoset
+file, which contains a newline-separated list of paths to
+.Xr xpt 8
+packages.
+it uses this list to create a set file, that is, a newline-separated list of packages,
+where each package looks like:
+.Bd -literal -offset indent
+name version checksum
+.Ed
+this file is then printed to stdout.
+.Pp
+this file is handled by
+.Xr hxsbootstrap 1
+to install a set of packages during bootstrap.
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+.Xr hxsbootstrap 1
+.Sh AUTHORS
+.An juanvel400 Mt me@juanvel400.com

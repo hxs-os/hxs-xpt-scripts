@@ -52,7 +52,7 @@ done
     exit 1
 }
 
-echo "extracting '$TEMPLATE_TARBALL' in '$SCRATCH'"
+echo "> extracting '$TEMPLATE_TARBALL' in '$SCRATCH'"
 
 bsdtar -xpf "$TEMPLATE_TARBALL" -C "$SCRATCH"
 
