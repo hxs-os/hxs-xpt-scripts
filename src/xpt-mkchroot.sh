@@ -47,6 +47,11 @@ echo "> installing base-devel"
     fi
 )
 
+echo "> cleaning up"
+
+rm -rf "$STAGING_DIR/var/cache/xpt.packages" \
+    "$STAGING_DIR/var/cache/hxsbootstrap"
+
 echo "> creating '$OUTPUT_FILE'"
 bsdtar --mtime "@$SOURCE_DATE_EPOCH" \
     --zstd --numeric-owner \

@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - add a basic `xpt-mkset.sh`
 - install llvm when the `INSTALL_LLVM` variable is set in `xpt-mkchroot`
+- add a cleanup step to `xpt-mkchroot`
 
 ## [0.1.0] - 2026-12-05
 
