@@ -41,9 +41,9 @@ echo "> installing base-devel"
     cd "$STAGING_DIR"
     xpt -d "$STAGING_DIR" -in base-devel
 
-    if [ -n "${INSTALL_LLVM:-}" ]; then
-        echo "> installing llvm"
-        xpt -d "$STAGING_DIR" -in llvm
+    if [ -n "${INSTALL_EXTRA:-}" ]; then
+        echo "> installing base-devel-extra"
+        xpt -d "$STAGING_DIR" -in base-devel-extra
     fi
 )
 
