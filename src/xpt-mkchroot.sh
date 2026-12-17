@@ -4,7 +4,7 @@ set -eu
 
 # xpt-mkchroot: creates an HxS chroot to build packages, and saves it in a tarball
 
-HXS_VERSION="${HXS_VERSION:-26a3}"
+HXS_VERSION="${HXS_VERSION:-living}"
 HXS_ARCH="${HXS_ARCH:-$(uname -m)}"
 STAGING_DIR="$(mktemp -d)"
 OUTPUT_FILE="${OUTPUT_FILE:-hxs.build-$HXS_ARCH-$HXS_VERSION.tar.zst}"

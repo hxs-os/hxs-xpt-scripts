@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - install `base-devel-extra` when the `INSTALL_EXTRA` variable is set in `xpt-mkchroot`
 - add a cleanup step to `xpt-mkchroot`
 
+### Changed
+
+- default to `living` instead of `26a3`
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
