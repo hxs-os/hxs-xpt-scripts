@@ -14,6 +14,7 @@ set -eu
 HXS_VERSION="${HXS_VERSION:-living}"
 HXS_ARCH="${HXS_ARCH:-$(uname -m)}"
 TEMPLATE_TARBALL="${3:-${TEMPLATE_TARBALL:-"hxs.build-$HXS_ARCH-$HXS_VERSION.tar.zst"}}"
+INSTALL_DEPS="${INSTALL_DEPS:-true}"
 SCRATCH="${2:-${SCRATCH:-$(mktemp -d)}}"
 FORMULA="${1:-${FORMULA:-./ebs.formula}}"
 OUTDIR="${OUTDIR:-$(pwd)/out}"
@@ -72,16 +73,19 @@ mount --bind "$OUTDIR" "$SCRATCH/out"
 echo "> updating xpt repositories"
 ecw "$SCRATCH" /bin/sh -c "xpt -s"
 
-echo "> installing package runtime and build dependencies"
-for pkg in $runtime $build; do
-    ecw "$SCRATCH" /bin/sh -c "xpt -Qp $pkg >/dev/null 2>&1 || xpt -in $pkg"
-done
-
-if [ "${EBS_SKIP_CHECK:-}" != "true" ]; then
-    echo "> installing package check dependencies"
-    for pkg in $check; do
-        ecw "$SCRATCH" /bin/sh -c "xpt -Qp $pkg || xpt -in $pkg"
+[ "$INSTALL_DEPS" = "true" ] && {
+    echo "> installing package runtime and build dependencies"
+    
+    for pkg in $runtime $build; do
+        ecw "$SCRATCH" /bin/sh -c "xpt -Qp $pkg >/dev/null 2>&1 || xpt -in $pkg"
     done
-fi
+
+    if [ "${EBS_SKIP_CHECK:-}" != "true" ]; then
+        echo "> installing package check dependencies"
+        for pkg in $check; do
+            ecw "$SCRATCH" /bin/sh -c "xpt -Qp $pkg || xpt -in $pkg"
+        done
+    fi
+}
 
 ecw "$SCRATCH" /bin/sh -c 'cd /out && ebs build "/formula/$1"' sh "$(basename "$FORMULA")"

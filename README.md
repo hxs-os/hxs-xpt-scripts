@@ -23,16 +23,6 @@ a set of HxS-specific scripts to use with [`xpt`](https://sr.ht/~juanvel400/xpt)
 
 it works similarly to `rig(1)`, the repository index generator from `xpt`, except the latter simply indexes a directory.
 
-## `xpt-mkset(1)`
-
-`xpt-mkset(1)` creates set files from a list of package paths.
-
-a set file is a newline-separated list of packages to install in order, where each package is:
-
-```set
-name version checksum
-```
-
 ## installation
 
 ```sh

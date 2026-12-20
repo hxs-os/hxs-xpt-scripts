@@ -36,7 +36,6 @@ xpt -d "$STAGING_DIR" -s
 
 echo "> installing base-devel"
 
-# xpt screams about hard-links when cwd is not the root
 (
     cd "$STAGING_DIR"
     xpt -d "$STAGING_DIR" -in base-devel
@@ -49,8 +48,7 @@ echo "> installing base-devel"
 
 echo "> cleaning up"
 
-rm -rf "$STAGING_DIR/var/cache/xpt.packages" \
-    "$STAGING_DIR/var/cache/hxsbootstrap"
+rm -rf "$STAGING_DIR/var/cache/xpt.packages"
 
 echo "> creating '$OUTPUT_FILE'"
 bsdtar --mtime "@$SOURCE_DATE_EPOCH" \
