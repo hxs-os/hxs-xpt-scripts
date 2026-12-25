@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - default to `living` instead of `26a3`
 - use the new `xpt(8)` command architecture
 
+### Fixed
+
+- bring back the `xpt-mkindex.1` manual page and remove the `xpt-mkset.1` manual page
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
