@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - default to `living` instead of `26a3`
+- use the new `xpt(8)` command architecture
 
 ## [0.1.0] - 2026-12-05
 

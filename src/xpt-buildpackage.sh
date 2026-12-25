@@ -71,19 +71,19 @@ mount -o remount,ro,bind "$SCRATCH/formula"
 mount --bind "$OUTDIR" "$SCRATCH/out"
 
 echo "> updating xpt repositories"
-ecw "$SCRATCH" /bin/sh -c "xpt -s"
+ecw "$SCRATCH" /bin/sh -c "xpt sync"
 
 [ "$INSTALL_DEPS" = "true" ] && {
     echo "> installing package runtime and build dependencies"
-    
+
     for pkg in $runtime $build; do
-        ecw "$SCRATCH" /bin/sh -c "xpt -Qp $pkg >/dev/null 2>&1 || xpt -in $pkg"
+        ecw "$SCRATCH" /bin/sh -c "xpt show $pkg >/dev/null 2>&1 || xpt install $pkg"
     done
 
     if [ "${EBS_SKIP_CHECK:-}" != "true" ]; then
         echo "> installing package check dependencies"
         for pkg in $check; do
-            ecw "$SCRATCH" /bin/sh -c "xpt -Qp $pkg || xpt -in $pkg"
+            ecw "$SCRATCH" /bin/sh -c "xpt show $pkg || xpt install $pkg"
         done
     fi
 }

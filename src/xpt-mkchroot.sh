@@ -32,17 +32,17 @@ ln -sf bash "$STAGING_DIR/bin/sh"
 echo "> refreshing xpt repositories"
 
 echo "https://main.hxs.juanvel400.com/archive/$HXS_VERSION/$HXS_ARCH" >"$STAGING_DIR/etc/xpt.d/index"
-xpt -d "$STAGING_DIR" -s
+xpt sync -d "$STAGING_DIR"
 
 echo "> installing base-devel"
 
 (
     cd "$STAGING_DIR"
-    xpt -d "$STAGING_DIR" -in base-devel
+    xpt install -d "$STAGING_DIR" base-devel
 
     if [ -n "${INSTALL_EXTRA:-}" ]; then
         echo "> installing base-devel-extra"
-        xpt -d "$STAGING_DIR" -in base-devel-extra
+        xpt install -d "$STAGING_DIR" base-devel-extra
     fi
 )
 
